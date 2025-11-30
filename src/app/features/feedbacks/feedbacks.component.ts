@@ -6,5 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './feedbacks.component.css'
 })
 export class FeedbacksComponent {
+  
 
 }

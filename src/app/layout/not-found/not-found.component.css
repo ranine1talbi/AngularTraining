@@ -223,7 +223,6 @@
     align-items: center;
     gap: 0.75rem;
     background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px);
     color: #ffffff;
     font-weight: 700;
     font-size: 1.05rem;
