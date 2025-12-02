@@ -1,6 +1,5 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {Eventy} from '../../../models/eventy';
-import {EventsService} from '../../../shared/data/events.service';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Eventy } from '../../../models/eventy';
 
 @Component({
   selector: 'app-card-event',
@@ -8,19 +7,23 @@ import {EventsService} from '../../../shared/data/events.service';
   styleUrl: './card-event.component.css'
 })
 export class CardEventComponent {
-  constructor(private eventService: EventsService) {
+
+  @Input() e!: Eventy;
+  @Input() searchValue!: string;
+
+  @Output() notificationLike = new EventEmitter<Eventy>();
+  @Output() notificationDelete = new EventEmitter<Eventy>();
+  @Output() notificationBuy = new EventEmitter<Eventy>();
+
+  likeEvent(e: Eventy) {
+    this.notificationLike.emit(e);
   }
-  searchValue: string;
-  @Input() e:Eventy;
-  @Output() notificationLike:EventEmitter<Eventy>
-    = new EventEmitter();
-  nbrPlaceDecr(e:Eventy){
-    e.nbPlaces --
-    this.eventService.updateEvent(e.id,e).subscribe()
+
+  nbrPlaceDecr(e: Eventy) {
+    this.notificationBuy.emit(e);
   }
-  //Marwa
-  nbrLike(e:Eventy){
-    e.nbrLike ++
-    this.eventService.updateEvent(e.id,e).subscribe()
+
+  deleteEvent(e: Eventy) {
+    this.notificationDelete.emit(e);
   }
 }

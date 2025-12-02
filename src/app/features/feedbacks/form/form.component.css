@@ -21,3 +21,277 @@ textarea.form-control, input.form-control {
 .card-body h3, .card-body h4 {
   color: #4e54c8;
 }
+/* Style général pour le conteneur */
+.container.mt-5 {
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+/* Style pour la carte du formulaire */
+.card.shadow-lg.mx-auto {
+  border: none;
+  overflow: hidden;
+  background: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card.shadow-lg.mx-auto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Titre du formulaire */
+.card-title.text-center {
+  color: #2c3e50;
+  font-size: 1.8rem;
+  font-weight: 700;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #3498db;
+  display: inline-block;
+}
+
+/* Style pour les labels */
+.form-label.fw-bold {
+  color: #34495e;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+/* Style pour les champs de formulaire */
+.form-control {
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+}
+
+/* Style pour le textarea */
+textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+  background-color: #f8f9fa;
+}
+
+/* Style pour les messages d'erreur */
+.text-danger.mt-1.small {
+  background-color: #ffeaea;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 4px solid #e74c3c;
+  margin-top: 8px !important;
+}
+
+/* Style pour le bouton */
+.btn-primary {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 12px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary:hover:not([disabled]) {
+  background: linear-gradient(135deg, #2980b9 0%, #1f639e 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.btn-primary:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Message de succès */
+.text-success.mt-2.text-center {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #c3e6cb;
+  font-weight: 600;
+  margin-top: 20px !important;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Style pour la section des avis */
+.col-md-8 {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Titre de la section avis */
+h4.mb-4.text-center {
+  color: #2c3e50;
+  font-size: 1.8rem;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+h4.mb-4.text-center::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 2px;
+}
+
+/* Style pour chaque carte de feedback */
+.card.mb-3.shadow-sm.border-0 {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: none !important;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border-left: 5px solid #3498db !important;
+}
+
+.card.mb-3.shadow-sm.border-0:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-body.bg-light.rounded-3 {
+  background: transparent !important;
+  padding: 25px;
+}
+
+/* Style pour les étoiles */
+ng-container {
+  font-size: 1.3rem;
+  margin-right: 3px;
+}
+
+/* Style pour les informations de feedback */
+.card-body p {
+  margin-bottom: 12px;
+  color: #34495e;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.card-body p strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Bouton supprimer */
+.btn-outline-danger {
+  border: 2px solid #e74c3c;
+  color: #e74c3c;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 6px 20px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+  background-color: #e74c3c;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+/* Style pour la section des événements du même lieu */
+.mt-5 h4.text-center {
+  color: #2c3e50;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.mt-5 h4.text-center::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 3px;
+  background: linear-gradient(90deg, #3498db, #e74c3c);
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .card.shadow-lg.mx-auto {
+    margin: 0 15px;
+    max-width: 100% !important;
+  }
+  
+  .col-md-8 {
+    padding: 20px;
+  }
+  
+  .card-title.text-center {
+    font-size: 1.5rem;
+  }
+  
+  h4.mb-4.text-center,
+  .mt-5 h4.text-center {
+    font-size: 1.5rem;
+  }
+}
+
+/* Style pour les dates et informations secondaires */
+.text-muted {
+  color: #7f8c8d !important;
+  font-size: 0.9rem;
+}
+
+/* Style pour le placeholder */
+::placeholder {
+  color: #bdc3c7;
+  opacity: 1;
+}
+
+/* Style pour les champs number et date */
+input[type="number"],
+input[type="date"] {
+  background-color: #f8f9fa;
+}
+
+/* Amélioration du contraste pour l'accessibilité */
+strong {
+  color: #2c3e50;
+}
+
+/* Style pour le container des événements */
+.row .col-md-4 {
+  transition: transform 0.3s ease;
+}
+
+.row .col-md-4:hover {
+  transform: translateY(-5px);
+}

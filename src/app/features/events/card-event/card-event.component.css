@@ -1,5 +1,395 @@
-.title{
-  color: red;
+.title {
+  color: #ff6b6b;
   text-align: center;
-  font-size: x-large;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 2rem 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+  border-radius: 2px;
+}
+
+/* Conteneur principal */
+:host {
+  display: block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Style de base pour chaque carte - Glassmorphism */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Image de la carte avec effet gradient */
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  border-bottom: none;
+  position: relative;
+}
+
+.card-img-top::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.9), transparent);
+}
+
+/* Corps de la carte */
+.card-body {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Titre de l'événement */
+.card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  color: #2d3436;
+  min-height: auto;
+  display: block;
+  -webkit-line-clamp: initial;
+  overflow: visible;
+}
+
+/* Prix avec badge */
+.text-muted {
+  color: #ff6b6b !important;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Localisation avec icône */
+.card-body > p:nth-of-type(1) {
+  color: #636e72;
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-body > p:nth-of-type(1)::before {
+  content: '📍';
+  font-size: 0.9em;
+}
+
+/* Nombre de places avec style badge */
+.fw-bold {
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  color: white;
+  border-radius: 25px;
+  display: inline-block;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(116, 185, 255, 0.3);
+}
+
+/* Description avec limite de lignes */
+.card-body > p:nth-of-type(3) {
+  color: #636e72;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  border-left: 4px solid #4ecdc4;
+}
+
+/* Zone des boutons */
+.card-body > button,
+.card-body > a {
+  margin-bottom: 0.8rem;
+}
+
+/* Style des boutons modernes */
+.btn {
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Bouton Like avec gradient */
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  color: white;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+  color: #2d3436;
+}
+
+/* Bouton Buy Ticket */
+.btn-danger:not([disabled]) {
+  background: linear-gradient(135deg, #ff7675, #d63031);
+}
+
+.btn-danger[disabled] {
+  background: linear-gradient(135deg, #b2bec3, #636e72);
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Bouton Update */
+.btn-info {
+  background: linear-gradient(135deg, #81ecec, #00cec9);
+  color: white;
+}
+
+/* Bouton Delete */
+.btn-dark {
+  background: linear-gradient(135deg, #2d3436, #636e72);
+  color: white;
+}
+
+/* Date avec style */
+.card-body > span.ms-2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #636e72;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  border-left: 4px solid #fd79a8;
+}
+
+.card-body > span.ms-2::before {
+  content: '📅';
+  font-size: 0.9em;
+}
+
+/* Lien More Details */
+.card-body > a.d-block {
+  color: #6c5ce7;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-top: 1.5rem !important;
+  padding: 0.8rem;
+  background: rgba(108, 92, 231, 0.1);
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.card-body > a.d-block:hover {
+  color: #6c5ce7;
+  text-decoration: none;
+  background: rgba(108, 92, 231, 0.2);
+  border-color: #6c5ce7;
+  transform: translateY(-2px);
+}
+
+/* Style pour l'état "sold out" */
+.card-title[style*="color: red"] {
+  color: #ff6b6b !important;
+  position: relative;
+  padding-right: 100px;
+}
+
+.card-title[style*="color: red"]::after {
+  content: "SOLD OUT";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  color: white;
+  font-size: 0.7rem;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+/* Animation pour le bouton Like */
+@keyframes likeAnimation {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1); }
+}
+
+.btn:active {
+  animation: likeAnimation 0.4s ease;
+}
+
+/* Badge pour les événements populaires */
+.btn-danger:not([disabled])::after {
+  content: "🔥";
+  margin-left: 8px;
+  animation: fire 1s infinite alternate;
+}
+
+@keyframes fire {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+/* Style pour les événements à venir (date future) */
+.event-upcoming .card {
+  border: 2px solid #00b894;
+}
+
+/* Amélioration de l'accessibilité */
+.btn:focus {
+  outline: 3px solid rgba(108, 92, 231, 0.5);
+  outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :host {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+    margin: 1.5rem 0;
+  }
+  
+  .card-body {
+    padding: 1.2rem;
+  }
+  
+  .card-title {
+    font-size: 1.2rem;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-bottom: 0.8rem;
+  }
+  
+  .card-title[style*="color: red"] {
+    padding-right: 80px;
+  }
+}
+
+@media (max-width: 576px) {
+  .title {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+  
+  .title::after {
+    width: 60px;
+  }
+  
+  .card {
+    margin-bottom: 1.5rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .card-title {
+    font-size: 1.1rem;
+  }
+  
+  .card-body > p:nth-of-type(3) {
+    -webkit-line-clamp: 2;
+    font-size: 0.9rem;
+  }
+}
+
+/* Effet de brillance au survol de la carte */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: 0.5s;
+}
+
+.card:hover::before {
+  left: 100%;
 }

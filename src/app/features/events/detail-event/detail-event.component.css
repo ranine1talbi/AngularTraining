@@ -1,0 +1,218 @@
+/* Conteneur principal */
+.event-detail-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Carte de l'événement */
+.event-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Image de l'événement */
+.event-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.event-image img {
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+
+.event-image:hover img {
+  transform: scale(1.03);
+}
+
+/* Titre de l'événement */
+.event-title {
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  border-bottom: 3px solid #3498db;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Description */
+.event-description {
+  color: #5d6d7e;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+/* Métadonnées de l'événement */
+.event-meta p {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem !important;
+  padding: 0.6rem 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease;
+}
+
+.event-meta p:hover {
+  background-color: #f8f9fa;
+}
+
+.event-meta i {
+  font-size: 1.2rem;
+  width: 24px;
+  color: #3498db;
+}
+
+.event-meta strong {
+  margin-right: 0.5rem;
+  color: #2c3e50;
+}
+
+.event-meta span {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.8rem;
+}
+
+/* Badge personnalisé pour les places */
+.event-meta .badge {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.event-meta .bg-success {
+  background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+}
+
+.event-meta .bg-danger {
+  background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+}
+
+/* Boutons d'action */
+.event-actions {
+  padding-top: 1.5rem;
+  border-top: 1px solid #eaeaea;
+}
+
+.event-actions .btn {
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.event-actions .btn-primary {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  border: none;
+  color: white;
+}
+
+.event-actions .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2980b9, #1c6ea4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.event-actions .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.event-actions .btn-outline-secondary {
+  border: 2px solid #bdc3c7;
+  color: #7f8c8d;
+  background: transparent;
+}
+
+.event-actions .btn-outline-secondary:hover {
+  background-color: #ecf0f1;
+  border-color: #95a5a6;
+  color: #34495e;
+  transform: translateY(-2px);
+}
+
+/* Section non trouvée */
+.not-found {
+  max-width: 600px;
+  margin: 4rem auto;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.not-found h3 {
+  color: #e74c3c;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.not-found p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .event-detail-container {
+    margin: 1rem auto;
+    padding: 0 0.5rem;
+  }
+  
+  .event-title {
+    font-size: 1.8rem;
+  }
+  
+  .event-description {
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+  
+  .event-actions {
+    flex-direction: column;
+  }
+  
+  .event-actions .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .event-image img {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  .event-title {
+    font-size: 1.5rem;
+  }
+  
+  .event-meta p {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  
+  .event-meta i {
+    margin-bottom: 0.3rem;
+  }
+}
